@@ -1,0 +1,28 @@
+DISTING SLEW: a slew rate limiter (inspired by Disting mk4 B-2). The output follows IN, but cannot rise or fall faster than the set times allow.
+
+PORTS (CV, 1 V/oct convention; audio also works):
+- IN: target CV the output slews toward. Unpatched reads 0.
+- RISE CV: added to the RISE knob to modulate the upward slew time. Unpatched reads 0.
+- FALL CV: added to the FALL knob to modulate the downward slew time. Unpatched reads 0.
+- OUT: slewed output.
+
+KNOBS (seconds, 0 to 5, default 0.1):
+- RISE: time to slew upward over a 1 V change.
+- FALL: time to slew downward over a 1 V change.
+Slew is linear per volt: a 1 V move takes the set time; a 2 V move takes twice as long. This is a rate, not a constant whole-range time.
+
+BEHAVIOUR:
+- Each sample the output moves toward IN by (1/rise or 1/fall)/sample_rate volts, clamped so it never overshoots.
+- Effective rise/fall time = knob + CV input, floored at 0.0001 s, so a knob at 0 gives an instant jump.
+- The CV inputs are summed (positive CV lengthens the time, negative CV shortens it, clamped at the 0.0001 s floor).
+- State resets on module init / panic; it is not saved with the DAW project.
+
+PATCH EXAMPLE:
+- Patch a sequencer or square LFO into IN, take OUT to a VCO pitch CV input for portamento/glide. Set RISE = FALL = 0.2 s for a smooth slide.
+- Patch an envelope into IN and OUT to a VCA CV input to smooth clicks.
+- Modulate RISE CV with an LFO for time-varying glide.
+
+LIMITATIONS:
+- Linear slew only (no exponential curve).
+- One fixed algorithm per module; R9 cannot select between multiple Disting algorithms.
+- One value per socket (mono).

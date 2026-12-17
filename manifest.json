@@ -1,0 +1,59 @@
+{
+    "schema": 1,
+    "id": "u6.disting_slew",
+    "version": "1.0.0",
+    "name": "DISTING SLEW",
+    "description": "Slew rate limiter inspired by Disting mk4 algorithm B-2. Limits how fast a CV can rise and fall, with knob-set rise/fall times and optional CV modulation of those times.",
+    "author": "Your name",
+    "license": "MIT",
+    "ports": [
+        {
+            "id": "in",
+            "name": "IN",
+            "signal": "cv",
+            "direction": "in"
+        },
+        {
+            "id": "rise_cv",
+            "name": "RISE CV",
+            "signal": "cv",
+            "direction": "in"
+        },
+        {
+            "id": "fall_cv",
+            "name": "FALL CV",
+            "signal": "cv",
+            "direction": "in"
+        },
+        {
+            "id": "out",
+            "name": "OUT",
+            "signal": "cv",
+            "direction": "out"
+        }
+    ],
+    "knobs": [
+        {
+            "id": "rise",
+            "name": "RISE",
+            "min": 0,
+            "max": 5,
+            "default": 0.1,
+            "unit": "s"
+        },
+        {
+            "id": "fall",
+            "name": "FALL",
+            "min": 0,
+            "max": 5,
+            "default": 0.1,
+            "unit": "s"
+        }
+    ],
+    "state": {
+        "out": 0,
+        "rise_time": 0,
+        "fall_time": 0
+    },
+    "git_url": ""
+}
